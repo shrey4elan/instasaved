@@ -1,0 +1,68 @@
+[
+  {
+    "id": "reel-1",
+    "title": "Lazygit - Terminal UI for Git Commands",
+    "category": "GitHub Repos",
+    "original_url": "https://www.instagram.com/reel/C3_sample1/",
+    "github_url": "https://github.com/jesseduffield/lazygit",
+    "tags": ["Git", "Go", "CLI", "Developer Tools"],
+    "summary": "A fast, keyboard-driven terminal UI for git that lets you stage individual lines, resolve merge conflicts, and manage branches visually.",
+    "commands": "brew install lazygit\nlazygit",
+    "saved_date": "2026-11-15"
+  },
+  {
+    "id": "reel-2",
+    "title": "Ollama - Run LLMs Locally on Your Machine",
+    "category": "AI & ML Tools",
+    "original_url": "https://www.instagram.com/reel/C3_sample2/",
+    "github_url": "https://github.com/ollama/ollama",
+    "tags": ["AI", "LLM", "Local AI", "Python", "Llama 3"],
+    "summary": "Run open-source large language models (Llama 3, Mistral, DeepSeek) completely offline on macOS, Windows, and Linux with a single command.",
+    "commands": "ollama run llama3",
+    "saved_date": "2026-11-18"
+  },
+  {
+    "id": "reel-3",
+    "title": "FastAPI Full-Stack Starter Template",
+    "category": "Coding Projects",
+    "original_url": "https://www.instagram.com/reel/C3_sample3/",
+    "github_url": "https://github.com/tiangolo/full-stack-fastapi-template",
+    "tags": ["Python", "FastAPI", "React", "PostgreSQL", "Docker"],
+    "summary": "Production-ready full-stack boilerplate with FastAPI backend, React frontend, Celery task queue, PostgreSQL, automatic OpenAPI docs, and Docker compose.",
+    "commands": "git clone https://github.com/tiangolo/full-stack-fastapi-template",
+    "saved_date": "2026-11-20"
+  },
+  {
+    "id": "reel-4",
+    "title": "Shadcn/UI - Beautifully Designed Components",
+    "category": "Web Dev",
+    "original_url": "https://www.instagram.com/reel/C3_sample4/",
+    "github_url": "https://github.com/shadcn-ui/ui",
+    "tags": ["React", "Next.js", "Tailwind CSS", "UI/UX"],
+    "summary": "Accessible, customizable component library built on Radix UI and Tailwind CSS that you copy-paste directly into your project code.",
+    "commands": "npx shadcn@latest init",
+    "saved_date": "2026-11-22"
+  },
+  {
+    "id": "reel-5",
+    "title": "Plotext - Plot Data in Pure Python Terminal",
+    "category": "GitHub Repos",
+    "original_url": "https://www.instagram.com/reel/C3_sample5/",
+    "github_url": "https://github.com/piccolomo/plotext",
+    "tags": ["Python", "CLI", "Data Science", "Charts"],
+    "summary": "Python library that lets you plot scatter plots, bar charts, line graphs, and histograms directly in your shell or terminal window without any GUI dependencies.",
+    "commands": "pip install plotext",
+    "saved_date": "2026-11-24"
+  },
+  {
+    "id": "reel-6",
+    "title": "Hoppscotch - Open-Source Postman Alternative",
+    "category": "DevOps & Tools",
+    "original_url": "https://www.instagram.com/reel/C3_sample6/",
+    "github_url": "https://github.com/hoppscotch/hoppscotch",
+    "tags": ["API", "REST", "GraphQL", "Websocket", "OpenSource"],
+    "summary": "Lightweight, ultra-fast web-based API testing tool supporting REST, GraphQL, and WebSockets. Privacy-first and run locally or in-browser.",
+    "commands": "docker run -p 3000:3000 hoppscotch/hoppscotch",
+    "saved_date": "2026-11-26"
+  }
+]
