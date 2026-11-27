@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstaSaved Archive — Sand Editorial Vault</title>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Sand Editorial Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-title">
+          <i data-lucide="bookmark" style="width: 20px; height: 20px; color: var(--accent);"></i>
+          <span>InstaSaved</span>
+        </div>
+        <div class="brand-subtitle">Personal Archive</div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="nav-group">
+        <span class="nav-label">Library</span>
+        <button class="nav-item active" data-view="all">
+          <div class="nav-item-content">
+            <i data-lucide="archive" style="width: 16px; height: 16px;"></i>
+            <span>All Saved</span>
+          </div>
+          <span class="nav-badge" id="nav-count-all">0</span>
+        </button>
+
+        <button class="nav-item nav-item-ai" data-view="ai-assistant">
+          <div class="nav-item-content">
+            <i data-lucide="sparkles" style="width: 16px; height: 16px; color: var(--accent);"></i>
+            <span>Ask Your Library</span>
+          </div>
+          <span class="nav-badge" style="background: rgba(154, 123, 86, 0.15); color: var(--accent); font-weight: 600;">AI</span>
+        </button>
+
+        <button class="nav-item" data-view="reels">
+          <div class="nav-item-content">
+            <i data-lucide="film" style="width: 16px; height: 16px;"></i>
+            <span>Reels</span>
+          </div>
+          <span class="nav-badge" id="nav-count-reels">0</span>
+        </button>
+
+        <button class="nav-item" data-view="photos">
+          <div class="nav-item-content">
+            <i data-lucide="image" style="width: 16px; height: 16px;"></i>
+            <span>Photos & Posts</span>
+          </div>
+          <span class="nav-badge" id="nav-count-photos">0</span>
+        </button>
+
+        <button class="nav-item" data-view="favourites">
+          <div class="nav-item-content">
+            <i data-lucide="star" style="width: 16px; height: 16px;"></i>
+            <span>Favourites</span>
+          </div>
+          <span class="nav-badge" id="nav-count-favs">0</span>
+        </button>
+
+        <button class="nav-item" data-view="recent">
+          <div class="nav-item-content">
+            <i data-lucide="clock" style="width: 16px; height: 16px;"></i>
+            <span>Recently Saved</span>
+          </div>
+        </button>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 14px; margin-bottom: 4px;">
+          <span class="nav-label" style="margin: 0;">Collections</span>
+          <button id="open-smart-collections-btn" class="sidebar-pill-btn" title="AI-Powered Smart Collections">
+            <i data-lucide="wand-2" style="width: 11px; height: 11px;"></i>
+            <span>Smart Clusters</span>
+          </button>
+        </div>
+        <div id="sidebar-collections-list" style="display: flex; flex-direction: column; gap: 2px;">
+          <!-- Dynamically populated collections -->
+        </div>
+
+        <span class="nav-label" style="margin-top: 10px;">System</span>
+        <button class="nav-item" id="nav-sync-btn">
+          <div class="nav-item-content">
+            <i data-lucide="refresh-cw" style="width: 16px; height: 16px;"></i>
+            <span>Sync Dashboard</span>
+          </div>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer (User Guide & Sync Indicator) -->
+      <div class="sidebar-footer">
+        <button class="sidebar-guide-btn" id="sidebar-user-guide-btn" title="Open comprehensive documentation & guide">
+          <i data-lucide="book-open" style="width: 16px; height: 16px;"></i>
+          <span>User Guide</span>
+        </button>
+
+        <div class="sync-status-card">
+          <div class="sync-status-header">
+            <span style="display: flex; align-items: center; gap: 6px;">
+              <span class="sync-pulse" id="sidebar-sync-pulse"></span>
+              <span id="sidebar-sync-title">Drive Sync</span>
+            </span>
+            <button id="quick-sync-btn" class="icon-action-btn" title="Sync with Google Drive Now">
+              <i data-lucide="rotate-cw" style="width: 13px; height: 13px;"></i>
+            </button>
+          </div>
+          <div style="font-size: 11px; color: var(--text-secondary);" id="sidebar-sync-desc">
+            Checking status...
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <main class="main-wrapper">
+
+      <!-- Sticky Top Header -->
+      <header class="top-header">
+        <div class="top-header-row">
+          <div class="header-title-group">
+            <h1 id="view-title">All Saved</h1>
+            <p id="view-subtitle">Displaying your complete Instagram saved library</p>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <!-- AI Configuration Button -->
+            <button id="open-ai-settings-btn" class="btn btn-secondary" title="Configure AI Provider & Model">
+              <i data-lucide="sliders" style="width: 14px; height: 14px;"></i>
+              <span>AI Settings</span>
+            </button>
+
+            <!-- Onboarding / Google Drive Setup Button -->
+            <button id="open-onboarding-btn" class="btn btn-secondary">
+              <i data-lucide="compass" style="width: 14px; height: 14px;"></i>
+              <span>Setup Auto-Sync</span>
+            </button>
+
+            <!-- Manual Import Backup Button -->
+            <button id="open-import-btn" class="btn btn-secondary" title="Import Instagram ZIP or JSON export">
+              <i data-lucide="upload" style="width: 14px; height: 14px;"></i>
+              <span>Import Export</span>
+            </button>
+
+            <!-- Export Vault Data -->
+            <button id="export-json-btn" class="btn btn-secondary" title="Export library to JSON backup">
+              <i data-lucide="download" style="width: 14px; height: 14px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter & Search Controls Bar -->
+        <div class="filter-bar">
+          <!-- Search Box -->
+          <div class="search-box">
+            <i data-lucide="search" class="search-icon"></i>
+            <input 
+              type="text" 
+              id="search-input" 
+              placeholder="Search by keyword, @username, caption, notes, or year..."
+            >
+          </div>
+
+          <!-- Filter Dropdowns -->
+          <div class="filter-select-group">
+            <!-- Year Selector -->
+            <select id="filter-year" class="select-control">
+              <option value="all">All Years</option>
+            </select>
+
+            <!-- Collection Selector -->
+            <select id="filter-collection" class="select-control">
+              <option value="all">All Collections</option>
+            </select>
+
+            <!-- Sort Selector -->
+            <select id="sort-order" class="select-control">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="title_asc">Title A → Z</option>
+              <option value="title_desc">Title Z → A</option>
+            </select>
+
+            <!-- Items Per Page -->
+            <select id="per-page-select" class="select-control">
+              <option value="24">24</option>
+              <option value="48" selected>48</option>
+              <option value="96">96</option>
+              <option value="all">All</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Gallery Body -->
+      <section class="content-body">
+        
+        <!-- Post Cards Grid -->
+        <div class="posts-grid" id="posts-grid">
+          <!-- Dynamic cards rendered by app.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" style="display: none; padding: 64px 20px; text-align: center; flex-direction: column; align-items: center; justify-content: center;">
+          <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--bg-secondary); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); margin-bottom: 16px;">
+            <i data-lucide="bookmark" style="width: 24px; height: 24px;"></i>
+          </div>
+          <h3 class="serif-title" style="font-size: 20px; margin-bottom: 6px;">Your archive is waiting</h3>
+          <p style="color: var(--text-secondary); max-width: 440px; font-size: 13px; margin-bottom: 20px;">
+            Connect your Google Drive with Instagram's official scheduled export, or drop an exported ZIP/JSON file to instantly populate your historical saves.
+          </p>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn btn-accent" id="empty-onboard-btn">
+              <i data-lucide="compass" style="width: 14px; height: 14px;"></i>
+              <span>Start Automated Sync</span>
+            </button>
+            <button class="btn btn-secondary" id="empty-import-btn">
+              <i data-lucide="upload" style="width: 14px; height: 14px;"></i>
+              <span>Upload Export File</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="pagination-bar" id="pagination-bar" style="display: none;">
+          <div class="page-info-text">
+            Showing <span id="page-start" style="font-weight: 600; color: var(--text-primary);">0</span> to 
+            <span id="page-end" style="font-weight: 600; color: var(--text-primary);">0</span> of 
+            <span id="page-total" style="font-weight: 600; color: var(--accent);">0</span> items
+          </div>
+
+          <div class="page-btn-group">
+            <button class="page-btn" id="btn-page-first">« First</button>
+            <button class="page-btn" id="btn-page-prev">‹ Prev</button>
+            <span class="page-info-text" style="padding: 0 6px;">
+              Page <strong id="current-page-num">1</strong> of <strong id="total-pages-num">1</strong>
+            </span>
+            <button class="page-btn" id="btn-page-next">Next ›</button>
+            <button class="page-btn" id="btn-page-last">Last »</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- AI RETRIEVAL AGENT CONVERSATIONAL INTERFACE                     -->
+      <!-- ============================================================== -->
+      <section class="ai-assistant-body" id="ai-assistant-body" style="display: none;">
+        <!-- Conversational Top Bar -->
+        <div class="ai-chat-header-row">
+          <div>
+            <h2 class="serif-title" style="font-size: 22px; font-weight: 500;">Ask Your Library</h2>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-top: 2px;">
+              Describe anything you remember—topics, creators, ideas, or timeframes in English, Hindi, or Hinglish.
+            </p>
+          </div>
+          <button id="ai-new-chat-btn" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">
+            <i data-lucide="plus" style="width: 14px; height: 14px;"></i>
+            <span>New Search</span>
+          </button>
+        </div>
+
+        <!-- Suggested Prompt Chips (Click to Search) -->
+        <div class="ai-prompt-chips" id="ai-prompt-chips">
+          <button class="ai-prompt-chip" data-query="Find that reel about turning an old phone into a PC dashboard.">
+            📱 Phone as PC dashboard
+          </button>
+          <button class="ai-prompt-chip" data-query="Show me the reel about free cloud gaming.">
+            🎮 Free cloud gaming
+          </button>
+          <button class="ai-prompt-chip" data-query="Find the AI coding tool I saved last month.">
+            💻 AI coding tools
+          </button>
+          <button class="ai-prompt-chip" data-query="Show me reels related to mathematics and JEE preparation.">
+            📚 JEE & Math prep
+          </button>
+          <button class="ai-prompt-chip" data-query="Show me all my saved reels about website development.">
+            🌐 Website development
+          </button>
+          <button class="ai-prompt-chip" data-query="khana banane ki recipe waale reel">
+            🍳 Recipes & Cooking
+          </button>
+        </div>
+
+        <!-- Chat Messages History Container -->
+        <div class="ai-chat-messages" id="ai-chat-messages">
+          <div class="ai-welcome-card">
+            <div style="font-size: 24px; margin-bottom: 8px;">✨</div>
+            <h3 class="serif-title" style="font-size: 16px; margin-bottom: 6px;">Natural Language Recall Agent</h3>
+            <p style="font-size: 12px; color: var(--text-secondary); max-width: 520px; margin: 0 auto; line-height: 1.5;">
+              You don’t need to remember the creator’s username, exact caption, or hashtags. Describe any concept or fragmented memory, and the hybrid search engine will locate matching reels from your verified 1,030 saved posts.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Conversational Input Bar -->
+        <div class="ai-chat-bottom-bar">
+          <form class="ai-chat-input-bar" id="ai-chat-form">
+            <input 
+              type="text" 
+              id="ai-chat-input" 
+              class="ai-chat-input-field" 
+              placeholder="Describe any reel you remember (e.g. 'reel about phone as PC monitor', 'JEE cutoff', 'cloud gaming')..." 
+              autocomplete="off"
+            />
+            <button type="submit" id="ai-chat-send-btn" class="ai-chat-send-btn" title="Send query">
+              <i data-lucide="arrow-up" style="width: 16px; height: 16px;"></i>
+            </button>
+          </form>
+          <div class="ai-disclaimer-text">
+            <span>Hybrid Search: Semantic Vector + FTS5 BM25 + Hinglish Transliteration • 100% Private</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <div class="mobile-nav">
+    <button class="mobile-nav-btn active" data-view="all">
+      <i data-lucide="archive" style="width: 18px; height: 18px;"></i>
+      <span>All</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="ai-assistant">
+      <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
+      <span>Ask AI</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="reels">
+      <i data-lucide="film" style="width: 18px; height: 18px;"></i>
+      <span>Reels</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="photos">
+      <i data-lucide="image" style="width: 18px; height: 18px;"></i>
+      <span>Photos</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="favourites">
+      <i data-lucide="star" style="width: 18px; height: 18px;"></i>
+      <span>Saved</span>
+    </button>
+    <button class="mobile-nav-btn" id="mobile-guide-btn">
+      <i data-lucide="book-open" style="width: 18px; height: 18px;"></i>
+      <span>Guide</span>
+    </button>
+    <button class="mobile-nav-btn" id="mobile-sync-btn">
+      <i data-lucide="refresh-cw" style="width: 18px; height: 18px;"></i>
+      <span>Sync</span>
+    </button>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: ONBOARDING & INSTAGRAM EXPORT CONFIGURATION GUIDE        -->
+  <!-- ============================================================== -->
+  <div class="modal-overlay" id="modal-onboarding">
+    <div class="modal-dialog" style="max-width: 600px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title serif-title">Automated Instagram Synchronization</h3>
+          <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">
+            Set up once. Instagram will automatically send your saved posts to Google Drive.
+          </p>
+        </div>
+        <button class="modal-close-btn" id="close-onboarding-btn">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        
+        <!-- Step 1: Connect Google Drive -->
+        <div class="onboarding-step">
+          <div class="step-num">1</div>
+          <div class="step-body" style="flex: 1;">
+            <h4>Connect Your Google Drive</h4>
+            <p>Authorize InstaSaved to read incoming Instagram export archives from your Drive with minimal readonly permissions.</p>
+            <div style="margin-top: 10px;">
+              <button class="btn btn-primary" id="onboarding-connect-google-btn">
+                <i data-lucide="link" style="width: 14px; height: 14px;"></i>
+                <span id="google-connect-btn-text">Connect Google Drive</span>
+              </button>
+              <span id="onboarding-google-status" style="font-size: 11px; color: var(--text-secondary); margin-left: 8px;"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Configure Instagram Scheduled Export -->
+        <div class="onboarding-step">
+          <div class="step-num">2</div>
+          <div class="step-body" style="flex: 1;">
+            <h4>Schedule Meta's Official Export</h4>
+            <p>Open Instagram's official Accounts Center and configure the verified export settings:</p>
+            
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; margin-top: 8px; font-size: 12px; line-height: 1.6;">
+              <div>• <strong>Destination:</strong> Google Drive</div>
+              <div>• <strong>Information category:</strong> Saved only</div>
+              <div>• <strong>Export frequency:</strong> Daily</div>
+              <div>• <strong>Schedule duration:</strong> 3 years</div>
+              <div>• <strong>Date range:</strong> All time (for complete history)</div>
+              <div>• <strong>Format:</strong> JSON</div>
+            </div>
+
+            <div style="margin-top: 10px;">
+              <a href="https://accountscenter.instagram.com/info_and_permissions/dyi/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="font-size: 12px;">
+                <span>Open Instagram Download Settings</span>
+                <i data-lucide="external-link" style="width: 13px; height: 13px;"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Zero Ongoing Effort -->
+        <div class="onboarding-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Save Reels Normally on Your Phone</h4>
+            <p>Continue using Instagram normally. Whenever you tap the native Bookmark button, your posts are archived into your personal digital museum on the next daily export.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="close-onboarding-btn-2">Close</button>
+        <button class="btn btn-accent" id="onboarding-test-sync-btn">
+          <i data-lucide="rotate-cw" style="width: 13px; height: 13px;"></i>
+          <span>Check for Exports Now</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: GOOGLE CLOUD OAUTH CREDENTIALS SETUP                    -->
+  <!-- ============================================================== -->
+  <div class="modal-overlay" id="modal-google-setup">
+    <div class="modal-dialog" style="max-width: 560px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title serif-title">Google Cloud OAuth Setup</h3>
+          <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">
+            One-time setup to connect your personal Google Drive
+          </p>
+        </div>
+        <button class="modal-close-btn" id="close-google-setup-btn">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; font-size: 12px; line-height: 1.6;">
+          <div style="font-weight: 600; margin-bottom: 6px;">How to get your free credentials in 2 minutes:</div>
+          <ol style="margin-left: 18px; display: flex; flex-direction: column; gap: 4px;">
+            <li>Go to <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">Google Cloud Console → Credentials</a>.</li>
+            <li>Click <strong>Create Credentials → OAuth client ID</strong>.</li>
+            <li>Application type: <strong>Web application</strong>.</li>
+            <li>Under <em>Authorized redirect URIs</em>, click <strong>Add URI</strong> and enter:
+              <code style="background: #E8DFD0; padding: 2px 6px; border-radius: 4px; font-family: monospace; display: block; margin-top: 4px; word-break: break-all;">http://localhost:3000/api/auth/google/callback</code>
+            </li>
+            <li>Click <strong>Create</strong>, then copy your Client ID and Client Secret into the boxes below.</li>
+          </ol>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Google Client ID *</label>
+          <input type="text" id="setup-client-id" class="select-control" style="width: 100%;" placeholder="e.g. 123456789-abcdef.apps.googleusercontent.com">
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Google Client Secret *</label>
+          <input type="password" id="setup-client-secret" class="select-control" style="width: 100%;" placeholder="GOCSPX-...">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="close-google-setup-btn-2">Cancel</button>
+        <button class="btn btn-primary" id="save-google-setup-btn">
+          <i data-lucide="check" style="width: 14px; height: 14px;"></i>
+          <span>Save & Authorize</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: SYNC DASHBOARD                                          -->
+  <!-- ============================================================== -->
+  <div class="modal-overlay" id="modal-sync">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title serif-title">Synchronization Dashboard</h3>
+        <button class="modal-close-btn" id="close-sync-btn">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        
+        <!-- Connection Card -->
+        <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-weight: 600; font-size: 13px;">Google Drive Integration</span>
+            <span id="sync-status-badge" style="font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #D1FAE5; color: #065F46; font-weight: 600;">Connected</span>
+          </div>
+
+          <div style="font-size: 12px; color: var(--text-secondary);" id="sync-account-email">
+            Account: Not connected
+          </div>
+
+          <div style="font-size: 12px; color: var(--text-secondary);" id="sync-last-time">
+            Last Sync: Never
+          </div>
+
+          <div style="font-size: 12px; color: var(--text-secondary);" id="sync-schedule-term">
+            Export Schedule: 3 years automated duration
+          </div>
+        </div>
+
+        <!-- Manual Actions -->
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-accent" id="modal-sync-now-btn" style="flex: 1;">
+            <i data-lucide="rotate-cw" style="width: 14px; height: 14px;"></i>
+            <span>Sync Google Drive Now</span>
+          </button>
+          <button class="btn btn-secondary" id="modal-disconnect-btn" style="color: #DC2626;">
+            Disconnect
+          </button>
+        </div>
+
+        <!-- Sync History Log -->
+        <div>
+          <h4 style="font-size: 12px; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary);">Recent Synchronization Log</h4>
+          <div id="sync-history-container" style="display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto;">
+            <!-- History items -->
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="close-sync-btn-2">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: MANUAL BACKUP IMPORT (ZIP or JSON)                      -->
+  <!-- ============================================================== -->
+  <div class="modal-overlay" id="modal-import">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title serif-title">Manual Archive Import</h3>
+        <button class="modal-close-btn" id="close-import-btn-modal">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p style="font-size: 12px; color: var(--text-secondary);">
+          If cloud sync is pending or you already downloaded your Instagram export, upload your raw <strong>.zip</strong> archive or <strong>saved_posts.json</strong> here.
+        </p>
+
+        <!-- Dropzone -->
+        <div class="dropzone" id="file-dropzone">
+          <i data-lucide="file-up" style="width: 28px; height: 28px; color: var(--accent);"></i>
+          <div style="font-weight: 600; font-size: 13px;">Drag & drop your Instagram export file</div>
+          <div style="font-size: 11px; color: var(--text-tertiary);">Supports .ZIP, .JSON (up to 200MB)</div>
+          <input type="file" id="manual-file-input" accept=".zip,.json" style="display: none;">
+        </div>
+
+        <!-- Progress Indicator -->
+        <div id="upload-progress-box" style="display: none; background: var(--bg-main); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; text-align: center;">
+          <div style="display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 500;">
+            <i data-lucide="loader-2" class="spin" style="width: 16px; height: 16px; color: var(--accent);"></i>
+            <span id="upload-status-text">Ingesting and deduplicating records...</span>
+          </div>
+        </div>
+
+        <div id="upload-result-box" style="display: none; font-size: 12px; padding: 10px; border-radius: var(--radius-md); background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0;">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="close-import-btn-modal-2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: POST DETAILS, PERSONAL NOTES & TAGS                     -->
+  <!-- ============================================================== -->
+  <div class="modal-overlay" id="modal-notes">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title serif-title" id="note-modal-title">Post Notes & Organization</h3>
+        <button class="modal-close-btn" id="close-notes-btn">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" id="edit-post-id">
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Collection</label>
+          <input type="text" id="edit-collection" class="select-control" style="width: 100%;" placeholder="e.g. Coding Projects, Architecture, Recipes">
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Tags (comma-separated)</label>
+          <input type="text" id="edit-tags" class="select-control" style="width: 100%;" placeholder="python, design, tutorial">
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Personal Notes</label>
+          <textarea id="edit-notes" class="select-control" style="width: 100%; height: 90px; resize: vertical;" placeholder="Why did you save this? Write key takeaways or reference commands..."></textarea>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">GitHub / Project URL (Optional)</label>
+          <input type="url" id="edit-github" class="select-control" style="width: 100%;" placeholder="https://github.com/owner/repo">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="close-notes-btn-2">Cancel</button>
+        <button class="btn btn-primary" id="save-notes-btn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: AI-POWERED SMART COLLECTIONS                            -->
+  <!-- ============================================================== -->
+  <div class="modal-overlay" id="modal-smart-collections">
+    <div class="modal-dialog" style="max-width: 650px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title serif-title">AI Smart Collections</h3>
+          <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">
+            Auto-cluster your 1,030 saved reels by topics, frameworks, and hashtags.
+          </p>
+        </div>
+        <button class="modal-close-btn" id="close-smart-col-btn">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body" style="max-height: 480px; overflow-y: auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <span style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Detected Topical Categories:</span>
+          <button id="apply-all-smart-cols-btn" class="btn btn-primary" style="padding: 6px 14px; font-size: 12px;">
+            <i data-lucide="check-check" style="width: 14px; height: 14px;"></i>
+            <span>Apply All Smart Collections</span>
+          </button>
+        </div>
+
+        <div id="smart-collections-list" style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="text-align: center; padding: 24px; color: var(--text-tertiary);">
+            Analyzing captions and tags...
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="close-smart-col-btn-2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: AI PROVIDER & GEMINI SETTINGS                           -->
+  <!-- ============================================================== -->
+  <div class="modal-overlay" id="modal-ai-settings">
+    <div class="modal-dialog" style="max-width: 480px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title serif-title">AI Assistant Settings</h3>
+          <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">
+            Configure Google Gemini reasoning & models
+          </p>
+        </div>
+        <button class="modal-close-btn" id="close-ai-settings-btn">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; margin-bottom: 14px; font-size: 12px; line-height: 1.5;">
+          <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 2px;">🔒 Local Privacy Guarantee</div>
+          <div style="color: var(--text-secondary);">
+            Natural language hybrid search works <strong>100% locally</strong> without any API key. Providing a Gemini key enables deep conversational reasoning, synthesis, and multi-turn comparisons.
+          </div>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Google Gemini API Key</label>
+          <input 
+            type="password" 
+            id="gemini-api-key-input" 
+            class="select-control" 
+            style="width: 100%; font-family: monospace;" 
+            placeholder="AIzaSy..." 
+            autocomplete="off"
+          />
+          <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 4px;">
+            Get a free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">Google AI Studio</a>. Stored securely on your local server.
+          </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Preferred Gemini Model</label>
+          <select id="gemini-model-select" class="select-control" style="width: 100%;">
+            <option value="gemini-2.5-flash" selected>Gemini 2.5 Flash (Recommended - Fastest & High Quality)</option>
+            <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+            <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+          </select>
+        </div>
+
+        <div id="ai-settings-status-box" style="display: none; margin-top: 12px; padding: 8px 12px; border-radius: var(--radius-sm); font-size: 12px;"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="close-ai-settings-btn-2">Cancel</button>
+        <button class="btn btn-primary" id="save-ai-settings-btn">Save Configuration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: SEARCHABLE USER GUIDE & HELP CENTRE                     -->
+  <!-- ============================================================== -->
+  <div class="modal-overlay" id="modal-user-guide">
+    <div class="modal-dialog modal-guide-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title serif-title" style="display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="book-open" style="width: 20px; height: 20px; color: var(--accent);"></i>
+            <span>InstaSaved User Manual & Knowledge Base</span>
+          </h3>
+          <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">
+            Complete handbook for setup, Meta export automation, AI discovery, and troubleshooting
+          </p>
+        </div>
+        <button class="modal-close-btn" id="close-user-guide-btn">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <!-- Guide Search Bar -->
+      <div class="guide-search-wrapper">
+        <div class="guide-search-box">
+          <i data-lucide="search" style="width: 16px; height: 16px; color: var(--text-tertiary);"></i>
+          <input type="text" id="guide-search-input" placeholder="Search the guide (e.g. '12 steps', 'troubleshooting', 'Drive 403', 'AI queries')...">
+          <button id="guide-clear-search-btn" style="display: none; background: none; border: none; cursor: pointer; color: var(--text-tertiary);">
+            <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body guide-modal-body">
+        <!-- Sidebar Navigation Tabs -->
+        <nav class="guide-nav-sidebar" id="guide-nav-sidebar">
+          <button class="guide-nav-tab active" data-target="guide-getting-started">
+            <i data-lucide="compass" style="width: 14px; height: 14px;"></i>
+            <span>Getting Started</span>
+          </button>
+          <button class="guide-nav-tab" data-target="guide-connect-instagram">
+            <i data-lucide="smartphone" style="width: 14px; height: 14px;"></i>
+            <span>Connect Instagram</span>
+          </button>
+          <button class="guide-nav-tab" data-target="guide-historical-import">
+            <i data-lucide="history" style="width: 14px; height: 14px;"></i>
+            <span>Import Old Saves</span>
+          </button>
+          <button class="guide-nav-tab" data-target="guide-auto-sync">
+            <i data-lucide="refresh-cw" style="width: 14px; height: 14px;"></i>
+            <span>Auto-Sync Pipeline</span>
+          </button>
+          <button class="guide-nav-tab" data-target="guide-ai-search">
+            <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+            <span>AI Search Assistant</span>
+          </button>
+          <button class="guide-nav-tab" data-target="guide-organizing">
+            <i data-lucide="folder-heart" style="width: 14px; height: 14px;"></i>
+            <span>Collections & Notes</span>
+          </button>
+          <button class="guide-nav-tab" data-target="guide-troubleshooting">
+            <i data-lucide="alert-triangle" style="width: 14px; height: 14px;"></i>
+            <span>Troubleshooting</span>
+          </button>
+          <button class="guide-nav-tab" data-target="guide-privacy">
+            <i data-lucide="shield-check" style="width: 14px; height: 14px;"></i>
+            <span>Privacy & Security</span>
+          </button>
+        </nav>
+
+        <!-- Guide Content Articles -->
+        <div class="guide-articles-container" id="guide-articles-container">
+          
+          <!-- 1. Getting Started -->
+          <article class="guide-section active" id="guide-getting-started">
+            <h2>Getting Started with InstaSaved</h2>
+            <p>
+              InstaSaved is your personal, offline-first digital museum for saved Instagram Reels, photos, and posts. It turns fragmented Instagram saves into an easily searchable, permanent knowledge archive.
+            </p>
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="user-check" style="width: 15px; height: 15px; color: var(--accent);"></i> Account Creation & Sign-in</div>
+              <div class="faq-card-body">
+                InstaSaved operates locally on your machine. You do not need to register on a remote cloud server. Your default local session is created automatically upon launching the application, keeping your library completely isolated to your personal device.
+              </div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="hard-drive" style="width: 15px; height: 15px; color: var(--accent);"></i> Why Google Drive Integration is Required</div>
+              <div class="faq-card-body">
+                Meta's official Instagram data export service does not push files directly to local computers. Instead, Meta provides scheduled background transfers directly into cloud storage destinations. Connecting Google Drive allows Meta to automatically deposit your daily saved reels into your cloud drive, which InstaSaved then automatically ingests and indexes locally.
+              </div>
+            </div>
+            <div class="callout-sand">
+              <strong>Tip:</strong> You can connect Google Drive anytime from the sidebar or top header via <em>Setup Auto-Sync</em>.
+            </div>
+          </article>
+
+          <!-- 2. Connect Instagram -->
+          <article class="guide-section" id="guide-connect-instagram">
+            <h2>Connect Instagram: 12-Step Official Export</h2>
+            <p>
+              Follow this verified 12-step procedure inside Instagram to automate daily export delivery to your Google Drive:
+            </p>
+            <div class="guide-steps-list">
+              <div class="guide-step-item">
+                <div class="guide-step-number">1</div>
+                <div class="guide-step-text">
+                  <strong>Open Instagram</strong>
+                  <span>Launch the Instagram app on iOS or Android, or open instagram.com in your web browser.</span>
+                </div>
+              </div>
+              <div class="guide-step-item">
+                <div class="guide-step-number">2</div>
+                <div class="guide-step-text">
+                  <strong>Open Settings and activity</strong>
+                  <span>Go to your profile page, tap the top-right menu (☰), and select <em>Settings and activity</em>.</span>
+                </div>
+              </div>
+              <div class="guide-step-item">
+                <div class="guide-step-number">3</div>
+                <div class="guide-step-text">
+                  <strong>Select Accounts Center</strong>
+                  <span>Tap the Meta <em>Accounts Center</em> banner at the very top of the settings page.</span>
+                </div>
+              </div>
+              <div class="guide-step-item">
+                <div class="guide-step-number">4</div>
+                <div class="guide-step-text">
+                  <strong>Select Your information and permissions</strong>
+                  <span>Scroll down under Account Settings and tap <em>Your information and permissions</em>.</span>
+                </div>
+              </div>
+              <div class="guide-step-item">
+                <div class="guide-step-number">5</div>
+                <div class="guide-step-text">
+                  <strong>Select Export your information</strong>
+                  <span>Tap <em>Export your information</em> (or <em>Download your information</em> depending on your app version).</span>
+                </div>
+              </div>
+              <div class="guide-step-item">
+                <div class="guide-step-number">6</div>
+                <div class="guide-step-text">
+                  <strong>Create an export</strong>
+                  <span>Tap <em>Create export</em> or <em>Download or transfer information</em>.</span>
+                </div>
+              </div>
+              <div class="guide-step-item">
+                <div class="guide-step-number">7</div>
+                <div class="guide-step-text">
+                  <strong>Select Google Drive as the destination</strong>
+                  <span>Choose <em>Transfer to destination</em> and select <strong>Google Drive</strong> as the cloud destination.</span>
+                </div>
+              </div>
+              <div class="guide-step-item">
+                <div class="guide-step-number">8</div>
+                <div class="guide-step-text">
+                  <strong>Select only Saved content</strong>
+                  <span>Under information types, choose <em>Specific types of information</em> and tick only <strong>Saved items / Saved content</strong>.</span>
+                </div>
+              </div>
+              <div class="guide-step-item">
+                <div class="guide-step-number">9</div>
+                <div class="guide-step-text">
+                  <strong>Choose JSON format</strong>
+                  <span>In the format options, select <strong>JSON</strong>. (Do not select HTML, as JSON is required for structured indexing).</span>
+                </div>
+              </div>
+              <div class="guide-step-item">
+                <div class="guide-step-number">10</div>
+                <div class="guide-step-text">
+                  <strong>Select Daily export frequency</strong>
+                  <span>Set frequency to <strong>Daily</strong> so new reels you bookmark each day are automatically queued for transfer.</span>
+                </div>
+              </div>
+              <div class="guide-step-item">
+                <div class="guide-step-number">11</div>
+                <div class="guide-step-text">
+                  <strong>Select schedule duration</strong>
+                  <span>Choose 1 year or 3 years duration so the pipeline continues running unattended.</span>
+                </div>
+              </div>
+              <div class="guide-step-item">
+                <div class="guide-step-number">12</div>
+                <div class="guide-step-text">
+                  <strong>Start the export</strong>
+                  <span>Confirm with your Instagram password and tap <strong>Start export</strong>.</span>
+                </div>
+              </div>
+            </div>
+            <div class="callout-sand">
+              <strong>Regional Variations:</strong> Meta frequently tests UI changes. If menus appear in a slightly different order, search for "Download your information" in Instagram's search bar.
+            </div>
+          </article>
+
+          <!-- 3. Historical Imports -->
+          <article class="guide-section" id="guide-historical-import">
+            <h2>Import Old Saved Reels (Historical vs Recurring)</h2>
+            <p>
+              InstaSaved cleanly distinguishes between your initial historical archive and daily recurring updates:
+            </p>
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="archive" style="width: 15px; height: 15px; color: var(--accent);"></i> One-Time All-Time Historical Import</div>
+              <div class="faq-card-body">
+                To import years of prior saves at once, request a one-time "All Time" export from Meta Accounts Center. When ready, either download the ZIP file and drop it into <em>Import Export</em> in the top header, or let it deliver to Google Drive.
+              </div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="repeat" style="width: 15px; height: 15px; color: var(--accent);"></i> Daily Recurring Synchronization</div>
+              <div class="faq-card-body">
+                Once your historical archive is loaded, the scheduled daily export automatically sends incremental updates. The system matches incoming posts against existing shortcodes, meaning duplicate items are safely ignored and your personal notes and custom collections are never overwritten.
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Automatic Synchronization -->
+          <article class="guide-section" id="guide-auto-sync">
+            <h2>Automatic Synchronization Pipeline</h2>
+            <p>
+              How InstaSaved communicates with Google Drive in the background:
+            </p>
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="cpu" style="width: 15px; height: 15px; color: var(--accent);"></i> Background Worker & Timing</div>
+              <div class="faq-card-body">
+                InstaSaved runs a background sync worker every 60 minutes. Synchronization is not instantaneous: Meta's servers batch and compile exports over several hours before depositing them into your Google Drive.
+              </div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="rotate-cw" style="width: 15px; height: 15px; color: var(--accent);"></i> Manual "Sync Now"</div>
+              <div class="faq-card-body">
+                Want to force a check immediately? Click the refresh icon next to "Drive Sync" in the sidebar footer or tap "Check for Exports Now" in the Sync Dashboard.
+              </div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="key" style="width: 15px; height: 15px; color: var(--accent);"></i> Expired Authorization</div>
+              <div class="faq-card-body">
+                If your Google authorization expires or your Google account password changes, the status indicator will show "Authorization Expired". Simply click "Reconnect Google Drive" to re-authorize with a single click.
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. AI Search Assistant -->
+          <article class="guide-section" id="guide-ai-search">
+            <h2>AI Conversational Search Assistant</h2>
+            <p>
+              Rediscover saved reels even if you have forgotten the creator's username, caption, hashtags, or saved date.
+            </p>
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="message-square" style="width: 15px; height: 15px; color: var(--accent);"></i> Example Natural Language Queries</div>
+              <div class="faq-card-body">
+                <ul style="margin: 6px 0 0 16px; line-height: 1.6;">
+                  <li><em>"Find that reel about turning an old phone into a PC dashboard."</em></li>
+                  <li><em>"Show me the reel about free cloud gaming."</em></li>
+                  <li><em>"Find the AI coding tool I saved last month."</em></li>
+                  <li><em>"Show me all my saved reels about website development."</em></li>
+                  <li><em>"Japanese cooking video from a few months ago."</em></li>
+                  <li><em>"Mathematics and JEE formula revision reels."</em></li>
+                </ul>
+              </div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="layers" style="width: 15px; height: 15px; color: var(--accent);"></i> How Hybrid Retrieval Works</div>
+              <div class="faq-card-body">
+                InstaSaved uses a local hybrid search engine combining SQLite FTS5 BM25 keyword matching, subword character-trigram embeddings, Hindi/Hinglish synonym expansion, and contextual date filtering. It operates 100% locally with zero external API fees. If you provide a Gemini API key in AI Settings, it additionally performs multi-turn conversational reasoning.
+              </div>
+            </div>
+            <div class="callout-sand">
+              <strong>Technical Transparency:</strong> Instagram exports contain captions, timestamps, creators, and web links—not original multi-gigabyte video MP4 files. The AI understands all available text metadata and descriptions; it does not hallucinate visual video frames.
+            </div>
+          </article>
+
+          <!-- 6. Organizing Saved Content -->
+          <article class="guide-section" id="guide-organizing">
+            <h2>Organizing Your Saved Content</h2>
+            <p>
+              InstaSaved gives you full editorial control over your archive:
+            </p>
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="wand-2" style="width: 15px; height: 15px; color: var(--accent);"></i> Smart Collections</div>
+              <div class="faq-card-body">
+                Click <em>Smart Clusters</em> in the sidebar to auto-cluster your library into curated topics (Programming, AI & Tech, Gaming, Cooking, Education, Productivity, Fitness, etc.). You can apply them with one click.
+              </div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="edit-3" style="width: 15px; height: 15px; color: var(--accent);"></i> Notes, Tags & GitHub Links</div>
+              <div class="faq-card-body">
+                Hover over any card and click the pencil icon to attach your own notes, custom tags, or GitHub repository links. Your notes are indexed in real-time and searchable via both keyword and AI search.
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Troubleshooting & Cursor Stability -->
+          <article class="guide-section" id="guide-troubleshooting">
+            <h2>Troubleshooting & Diagnostics</h2>
+            
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="alert-circle" style="width: 15px; height: 15px; color: #DC2626;"></i> Google Sign-in "Error 403: access_denied"</div>
+              <div class="faq-card-body">
+                <strong>Cause:</strong> Your Google Cloud OAuth Consent Screen is currently set to <em>Testing</em> mode.<br>
+                <strong>Solution:</strong> Open Google Cloud Console &rarr; <em>OAuth consent screen</em> &rarr; <em>Audience</em> &rarr; <em>Test users</em> &rarr; Click <strong>+ Add Users</strong> and enter your Google account email (e.g. <code>shivysharma3164@gmail.com</code>). Then sign in again.
+              </div>
+            </div>
+
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="alert-circle" style="width: 15px; height: 15px; color: #DC2626;"></i> Google Drive "403: Only files with binary content can be downloaded"</div>
+              <div class="faq-card-body">
+                <strong>Cause:</strong> Google Drive returned a folder or shortcut named <code>saved</code> instead of a raw JSON/ZIP file.<br>
+                <strong>Solution:</strong> InstaSaved automatically detects and skips folder entries, downloading the actual <code>saved_posts.json</code> archive. If you ever see this message, click <em>Sync Now</em> again or upload the file manually via <em>Import Export</em>.
+              </div>
+            </div>
+
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="image-off" style="width: 15px; height: 15px; color: var(--accent);"></i> Missing Thumbnails (Zero Disk Storage Guarantee)</div>
+              <div class="faq-card-body">
+                To guarantee complete privacy and conserve your hard drive space, InstaSaved enforces a strict <strong>Zero Disk Storage policy</strong>—thumbnails are never cached to your hard drive. Previews stream live directly in your browser. If a thumbnail is unavailable from Instagram's CDN, an archival card with author and date information is displayed automatically.
+              </div>
+            </div>
+
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="mouse-pointer" style="width: 15px; height: 15px; color: var(--accent);"></i> Cursor Movement & Hardware Mouse Drift Diagnostics</div>
+              <div class="faq-card-body">
+                <p style="margin-bottom: 8px;">
+                  <strong>1. Frontend Stability:</strong> InstaSaved uses native system cursors, debounced inputs, and non-collapsing grid virtualization. It never moves your cursor or steals focus.
+                </p>
+                <p>
+                  <strong>2. Physical Pointer Drift:</strong> Web browsers have no operating-system permission to physically move your hardware mouse pointer. If your physical mouse pointer drifts or jumps across the screen on its own, check these external hardware causes:
+                </p>
+                <ul style="margin: 6px 0 0 16px; line-height: 1.6;">
+                  <li><strong>Optical sensor hair/dust:</strong> Turn your mouse over and clean the sensor opening with compressed air. A tiny hair across the optical lens is the #1 cause of sudden cursor jumps.</li>
+                  <li><strong>Laptop trackpad palm contact:</strong> While typing, palms frequently touch sensitive laptop trackpads. Turn on "Palm rejection" or increase trackpad delay in Windows Settings.</li>
+                  <li><strong>Windows "Snap To" Setting:</strong> In Windows, go to <em>Settings &rarr; Bluetooth & devices &rarr; Mouse &rarr; Additional mouse settings &rarr; Pointer Options</em> and uncheck <strong>"Automatically move pointer to the default button in a dialog box"</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. Privacy & Security -->
+          <article class="guide-section" id="guide-privacy">
+            <h2>Privacy & Local Storage Guarantees</h2>
+            <p>
+              InstaSaved is built on the principle of personal digital ownership and privacy:
+            </p>
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="shield" style="width: 15px; height: 15px; color: var(--accent);"></i> 100% Local Storage</div>
+              <div class="faq-card-body">
+                Your database file (<code>data/instasaved.db</code>) is stored exclusively on your computer. None of your saved posts, captions, or notes are uploaded to any external analytics service.
+              </div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="lock" style="width: 15px; height: 15px; color: var(--accent);"></i> Minimal Drive Scopes</div>
+              <div class="faq-card-body">
+                InstaSaved requests only read-only access to read the export archive. It cannot delete, modify, or view other files in your Google Drive.
+              </div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-card-title"><i data-lucide="power" style="width: 15px; height: 15px; color: var(--accent);"></i> Complete Account Disconnect</div>
+              <div class="faq-card-body">
+                You can revoke Google Drive authorization at any moment from the Sync Dashboard. Disconnecting immediately revokes the OAuth token on Google's authorization servers and deletes all stored credentials from your local machine.
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center;">
+        <button class="btn btn-secondary" id="guide-restart-onboarding-btn">
+          <i data-lucide="play-circle" style="width: 14px; height: 14px;"></i>
+          <span>Restart Walkthrough Tour</span>
+        </button>
+        <button class="btn btn-primary" id="close-user-guide-btn-2">Close Guide</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: FIRST-TIME USER ONBOARDING WALKTHROUGH                  -->
+  <!-- ============================================================== -->
+  <div class="modal-overlay" id="modal-onboarding-walkthrough">
+    <div class="modal-dialog" style="max-width: 600px;">
+      <div class="modal-header">
+        <div>
+          <span class="step-pill" id="onboard-step-badge">Step 1 of 4</span>
+          <h3 class="modal-title serif-title" id="onboard-step-title" style="margin-top: 4px;">Connect Your Google Drive</h3>
+        </div>
+        <button class="modal-close-btn" id="close-onboard-btn">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body" style="min-height: 270px;">
+        <div class="onboard-progress-track">
+          <div class="onboard-progress-fill" id="onboard-progress-bar" style="width: 25%;"></div>
+        </div>
+
+        <div id="onboard-step-content">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </div>
+
+      <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center;">
+        <button class="btn btn-ghost" id="onboard-skip-btn">Skip Tour</button>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-secondary" id="onboard-prev-btn" style="display: none;">‹ Back</button>
+          <button class="btn btn-primary" id="onboard-next-btn">Next Step ›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript App -->
+  <script src="app.js?v=5"></script>
+</body>
+</html>
